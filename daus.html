@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amir Firdaus - Personal Website</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f9f4 0%, #ffffff 100%);
+            color: #2d5a3d;
+            min-height: 100vh;
+        }
+
+       
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 20px rgba(144, 238, 144, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #3d7a52;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background: #c8e6c9;
+            color: #2d5a3d;
+        }
+
+        
+        section {
+            display: none;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(144, 238, 144, 0.15);
+        }
+
+        h2 {
+            color: #2d5a3d;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        
+        #home {
+            background-image: url(images/Untitled\ design.png);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .home-container {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2d6a4f;
+            margin-bottom: 35px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-img {
+            width: 500px;
+            height: 500px;
+            max-width: 90%;
+            object-fit: cover;
+            border: 5px solid #b7e4c7;
+            border-radius: 18px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            margin-bottom: 35px;
+            animation: scaleIn 1s ease, float 3s ease-in-out infinite;
+            animation-delay: 0.3s, 1.3s;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        .name-text {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1b4332;
+            animation: slideInUp 1s ease;
+            animation-delay: 0.5s;
+            animation-fill-mode: backwards;
+        }
+
+     
+        .info-item {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e9 100%);
+            border-radius: 15px;
+            border-left: 4px solid #66bb6a;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            opacity: 0;
+            animation: slideInLeft 0.6s ease forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-item:nth-child(1) { animation-delay: 0.1s; }
+        .info-item:nth-child(2) { animation-delay: 0.2s; }
+        .info-item:nth-child(3) { animation-delay: 0.3s; }
+        .info-item:nth-child(4) { animation-delay: 0.4s; }
+        .info-item:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .info-item:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(144, 238, 144, 0.3);
+        }
+
+        .info-item .text { flex: 1; }
+
+        .info-label {
+            font-weight: 600;
+            color: #2d5a3d;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-content {
+            color: #4a7c59;
+            line-height: 1.6;
+        }
+
+        .info-item img {
+            width: 180px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .info-item img:hover {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        
+        .experience-item {
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e9 100%);
+            border-radius: 15px;
+            border-left: 5px solid #66bb6a;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(144, 238, 144, 0.3);
+        }
+
+        .company {
+            font-size: 1.4rem;
+            color: #66bb6a;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d5a3d;
+            margin-bottom: 0.3rem;
+        }
+
+        .duration {
+            font-size: 0.95rem;
+            color: #4a7c59;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .description {
+            line-height: 1.7;
+            color: #4a7c59;
+        }
+
+        .skills-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #f9fdf9;
+            border-radius: 15px;
+            border: 2px solid #c8e6c9;
+        }
+
+        .skills-title {
+            font-size: 1.5rem;
+            color: #2d5a3d;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+            color: white;
+            padding: 0.7rem 1.3rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 187, 106, 0.4);
+        }
+
+        .education-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: #f0f9f4;
+            border-radius: 15px;
+        }
+
+        .education-info h3 {
+            color: #66bb6a;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-info h4 {
+            color: #2d5a3d;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .education-info p {
+            color: #4a7c59;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .education-info img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .map-wrapper {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(144, 238, 144, 0.2);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .map-wrapper:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(144, 238, 144, 0.3);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+
+        .map-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 187, 106, 0.3);
+        }
+
+        .map-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 25px rgba(102, 187, 106, 0.4);
+        }
+
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(144, 238, 144, 0.2);
+            aspect-ratio: 1;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 35px rgba(144, 238, 144, 0.35);
+        }
+
+        .gallery-item img,
+        .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Form */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e9 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: #66bb6a;
+            box-shadow: 0 10px 30px rgba(144, 238, 144, 0.3);
+        }
+
+        .contact-card h3 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .contact-card p {
+            color: #2d5a3d;
+            font-weight: 600;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: #2d5a3d;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #c8e6c9;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #f9fdf9;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #66bb6a;
+            background: white;
+        }
+
+        button {
+            background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 187, 106, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 25px rgba(102, 187, 106, 0.4);
+        }
+
+        .social-media h3 {
+            color: #2d5a3d;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        .social-link.instagram {
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .social-link.tiktok {
+            background: linear-gradient(135deg, #000000 0%, #69C9D0 100%);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-icon { width: 24px; height: 24px; }
+
+        @media (max-width: 768px) {
+            .profile-img { width: 300px; height: 300px; }
+            .education-item { grid-template-columns: 1fr; }
+            .info-item { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('about')">About Me</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('experience')">Work Experience</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('education')">Education</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('gallery')">Gallery</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="active">
+            <div class="home-container">
+                <div class="welcome-text">WELCOME TO MY PERSONAL WEBSITE</div>
+                <img src="images/WhatsApp Image 2025-12-31 at 11.31.25_d5a14c4d.jpg" alt="Amir Firdaus" class="profile-img">
+                <h1 class="name-text">HELLO MY NAME IS AMIR FIRDAUS</h1>
+            </div>
+        </section>
+
+        <section id="about">
+            <article class="card">
+                <h2>About Me</h2>
+                
+                <article class="info-item">
+                    <div class="text">
+                        <div class="info-label">📝 My Full Name</div>
+                        <div class="info-content">Hello, my name is Amir Firdaus Saiful Nizam, and most people usually call me Amir. I am a friendly, positive, and easy-going person. I enjoy learning new things and improving myself, whether in my studies or daily life. I believe that every experience teaches me something valuable and helps me grow as a person.</div>
+                    </div>
+                    <img src="images/AMIR Image 2025-12-31 at 13.38.07_913e24a7.jpg" alt="Amir">
+                </article>
+
+                <article class="info-item">
+                    <div class="text">
+                        <div class="info-label">👨‍👩‍👧‍👦 Family</div>
+                        <div class="info-content">I come from a loving and supportive family. I am the second child out of five siblings, and growing up in a big family has taught me the importance of responsibility, cooperation, and respect. My family always gives me encouragement and motivation, and they play a very important role in shaping who I am today. I truly appreciate their support in everything I do.</div>
+                    </div>
+                    <img src="images/WhatsApp Image 2026-01-03 at 23.45.55_d5fac8e3.jpg" alt="Family">
+                </article>
+
+                <article class="info-item">
+                    <div class="text">
+                        <div class="info-label">🍽️ Favorite Food</div>
+                        <div class="info-content">I am not very picky when it comes to food. As long as the food is delicious, it is fine for me. I enjoy eating a wide variety of food and trying new dishes. I also really love cooking, and I often cook meals for my family whenever I have free time. Cooking makes me feel happy and relaxed because it allows me to express myself and share something meaningful with the people I love.</div>
+                    </div>
+                    <img src="images/sukiya.jpg" alt="Food">
+                </article>
+
+                <article class="info-item">
+                    <div class="text">
+                        <div class="info-label">🎵 Favorite Artist</div>
+                        <div class="info-content">My favourite artist is TWICE, and I have been stanning them since 2017. I really love TWICE's songs because their music always makes me feel happy, energetic, and motivated. My bias in TWICE is Sana and Nayeon, as I admire their personalities, talent, and stage presence. I also had the chance to attend their concert, and it was an unforgettable experience. The concert was extremely fun, exciting, and truly worth every moment.
+                        <br><br>
+                        <audio controls style="width: 100%;">
+                            <source src="images/TWICE Talk that Talk MV.mp3" type="audio/mpeg">
+                        </audio>
+                        </div>
+                    </div>
+                    <img src="images/twice.jpg" alt="TWICE">
+                </article>
+
+                <article class="info-item">
+                    <div class="text">
+                        <div class="info-label">🐱 My Beloved Pet</div>
+                        <div class="info-content">My favourite pet is a cat. My cat's name is Kurus, and I adopted Kurus during the PKP / lockdown period. Since then, Kurus has become a very special part of my life. I love Kurus very much because he brings comfort, joy, and happiness to my everyday life, and he feels just like a family member to me.</div>
+                    </div>
+                    <img src="images/kurus.jpg" alt="Kurus">
+                </article>
+            </article>
+        </section>
+
+        <section id="experience">
+            <article class="card">
+                <h2>💼 Work Experience & Skills</h2>
+                
+                <article class="experience-item">
+                    <div class="company">Komaiso</div>
+                    <div class="job-title">Retail Assistant</div>
+                    <div class="duration">3 Months (After SPM)</div>
+                    <div class="description">
+                        After finishing SPM, I worked at Komaiso as a Retail Assistant. This job helped me gain experience in dealing with customers and understanding their needs. I learned basic communication skills, how to serve customers politely, and how to keep the store clean and organized.
+                    </div>
+                </article>
+
+                <article class="experience-item">
+                    <div class="company">Mr. Toys</div>
+                    <div class="job-title">Retail Assistant</div>
+                    <div class="duration">6 Months</div>
+                    <div class="description">
+                        At Mr. Toys, I learned many important skills, especially patience when handling different types of customers, including children. I also learned how to work as a team, manage products in the store, and handle customer questions in a calm and friendly manner.
+                    </div>
+                </article>
+
+                <article class="experience-item">
+                    <div class="company">Boost</div>
+                    <div class="job-title">Part-Time Beverage Crew</div>
+                    <div class="duration">Part-Time</div>
+                    <div class="description">
+                        I worked part-time at Boost where I was responsible for preparing drinks. From this job, I learned time management, especially during busy hours. I also learned about teamwork, cleanliness, and working efficiently in a fast-paced environment.
+                    </div>
+                </article>
+
+                <article class="experience-item">
+                    <div class="company">Open University Malaysia (OUM)</div>
+                    <div class="job-title">Library Intern</div>
+                    <div class="duration">Internship</div>
+                    <div class="description">
+                        I completed my internship at Open University Malaysia (OUM) in the Library Department. During my internship, I gained exposure to basic library operations, including assisting library staff, organizing materials, and supporting daily library activities. I also learned the importance of accuracy, responsibility, and teamwork while working in an academic environment.
+                    </div>
+                </article>
+
+                <aside class="skills-section">
+                    <div class="skills-title">🎯 Key Skills Developed</div>
+                    <div class="skills-list">
+                        <span class="skill-tag">Customer Service</span><span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Teamwork</span><span class="skill-tag">Patience</span>
+                        <span class="skill-tag">Time Management</span><span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Store Organization</span><span class="skill-tag">Fast-Paced Work</span>
+                        <span class="skill-tag">Library Operations</span><span class="skill-tag">Accuracy & Attention to Detail</span>
+                    </div>
+                </aside>
+            </article>
+        </section>
+
+        <section id="education">
+            <article class="card">
+                <h2>Education</h2>
+                
+                <article class="education-item">
+                    <div class="education-info">
+                        <h3>2013 - 2017</h3>
+                        <h4>Primary School</h4>
+                        <p>SK Padang Tembak 2 - I studied at SK Padang Tembak, a school located in Kuala Lumpur. During my time in primary school, I created many memorable moments with my friends.</p>
+                        <img src="images/gambar sekolah rendah 1.jpg" alt="Primary School">
+                    </div>
+                    <div>
+                        <div class="map-wrapper"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.6714252164475!2d101.72007172473045!3d3.1808613967944255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc37e8c6a87d93%3A0x4e7bfe56f24dc35!2sSK%20Padang%20Tembak%201!5e0!3m2!1sen!2smy!4v1767507958159!5m2!1sen!2smy"></iframe></div>
+                        <a href="https://www.google.com/maps/place/SK+Padang+Tembak+1/@3.1808614,101.7200717,17z" target="_blank" class="map-btn">🗺️ Open in Google Maps</a>
+                    </div>
+                </article>
+
+                <article class="education-item">
+                    <div class="education-info">
+                        <h3>2018 - 2023</h3>
+                        <h4>Secondary School</h4>
+                        <p>SMK Padang Tembak - SPM - I studied at SMK Padang Tembak for my secondary education. School days were the best time of my life. I created many memories with my friends. During my secondary school years, I studied hard for the SPM examination. Alhamdulillah, I achieved 4As in SPM. I truly miss my school days and my school friends.</p>
+                        <img src="images/men2.jpg" alt="Secondary School">
+                    </div>
+                    <div>
+                        <div class="map-wrapper"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.6743587503274!2d101.72099777473038!3d3.18010209679519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc37edfd2518ed%3A0xf7edddf8d99568f8!2sSMK%20Padang%20Tembak!5e0!3m2!1sen!2smy!4v1767510353964!5m2!1sen!2smy"></iframe></div>
+                        <a href="https://www.google.com/maps/place/SMK+Padang+Tembak/@3.1801021,101.7209978,17z" target="_blank" class="map-btn">🗺️ Open in Google Maps</a>
+                    </div>
+                </article>
+
+                <article class="education-item">
+                    <div class="education-info">
+                        <h3>2023 - Present</h3>
+                        <h4>University</h4>
+                        <p>UiTM Rembau - I am currently pursuing my higher education at Universiti Teknologi MARA (UiTM) Rembau Campus. This is an exciting journey where I continue to learn, grow, and develop my skills for the future.</p>
+                        <img src="images/uitm 1.jpg" alt="University">
+                    </div>
+                    <div>
+                        <div class="map-wrapper"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3985.987696842142!2d102.06037517472777!3d2.5109065974676352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cdfd8ea33825ad%3A0x5aa3255f8a169f1c!2sUiTM%20Rembau!5e0!3m2!1sen!2smy!4v1767510408545!5m2!1sen!2smy"></iframe></div>
+                        <a href="https://www.google.com/maps/place/UiTM+Rembau/@2.5109066,102.0603752,17z" target="_blank" class="map-btn">🗺️ Open in Google Maps</a>
+                    </div>
+                </article>
+            </article>
+        </section>
+
+        <section id="gallery">
+            <article class="card">
+                <h2>Gallery</h2>
+                <div class="gallery-grid">
+                    <figure class="gallery-item"><img src="images/pic 1.jpg" alt="Photo 1"></figure>
+                    <figure class="gallery-item"><img src="images/pic2.jpg" alt="Photo 2"></figure>
+                    <figure class="gallery-item"><img src="images/pic3.jpg" alt="Photo 3"></figure>
+                    <figure class="gallery-item"><img src="images/pic4.jpg" alt="Photo 4"></figure>
+                    <figure class="gallery-item"><img src="images/pic 6.jpg" alt="Photo 5"></figure>
+                    <figure class="gallery-item"><img src="images/pic5.jpg" alt="Photo 6"></figure>
+                    <figure class="gallery-item"><img src="images/pic7.jpg" alt="Photo 7"></figure>
+                    <figure class="gallery-item"><img src="images/pic8.jpg" alt="Photo 8"></figure>
+                    <figure class="gallery-item"><img src="images/pic 10.jpg" alt="Photo 9"></figure>
+                    <figure class="gallery-item"><video controls><source src="images/vid1.mp4" type="video/mp4"></video></figure>
+                    <figure class="gallery-item"><video controls><source src="images/vid2.mp4" type="video/mp4"></video></figure>
+                    <figure class="gallery-item"><video controls><source src="images/vid3.mp4" type="video/mp4"></video></figure>
+                    <figure class="gallery-item"><video controls><source src="images/vid 4.mp4" type="video/mp4"></video></figure>
+                    <figure class="gallery-item"><video controls><source src="images/vid5.mp4" type="video/mp4"></video></figure>
+                    <figure class="gallery-item"><video controls><source src="images/vid6.mp4" type="video/mp4"></video></figure>
+                </div>
+            </article>
+        </section>
+
+        <section id="contact">
+            <article class="card">
+                <h2>Get In Touch</h2>
+                
+                <div class="contact-cards">
+                    <aside class="contact-card"><h3>📧</h3><p>Email Me</p></aside>
+                    <aside class="contact-card"><h3>💬</h3><p>Message Me</p></aside>
+                    <aside class="contact-card"><h3>🤝</h3><p>Connect</p></aside>
+                </div>
+
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">👤 Name</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">📧 Email</label>
+                        <input type="email" id="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">💭 Message</label>
+                        <textarea id="message" rows="6" placeholder="Your message here..." required></textarea>
+                    </div>
+                    <div style="text-align: center;"><button type="submit">Send Message ✉️</button></div>
+                </form>
+
+                <footer class="social-media">
+                    <h3>🌟 Connect With Me</h3>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/4m1r_firdaus_" target="_blank" class="social-link instagram">
+                            <span>@4m1r_firdaus_</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@4m1r_firdaus_" target="_blank" class="social-link tiktok">
+                            <span>@4m1r_firdaus_</span>
+                        </a>
+                    </div>
+                </footer>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
